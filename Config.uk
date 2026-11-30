@@ -1,7 +1,24 @@
+# SPDX-License-Identifier: BSD-3-Clause
 menuconfig LIBCARES
-	   bool "c-ares - a C library for asynchronous DNS requests"
-	   default y
-	   select LIBNEWLIBC
-	   select LIBLWIP
-	   select LWIP_IPV6
-	   select UKSYSINFO
+	bool "c-ares - a C library for asynchronous DNS requests"
+	depends on LIBMUSL && LIBMUSL_NETWORK && LIBPOSIX_SOCKET
+	select LIBMUSL_EXIT
+	select LIBMUSL_FCNTL
+	select LIBMUSL_LINUX
+	select LIBMUSL_MALLOC
+	select LIBMUSL_PRNG
+	select LIBMUSL_SELECT
+	select LIBMUSL_STDIO
+	select LIBMUSL_THREAD
+	select LIBMUSL_TIME
+	select LIBMUSL_UNISTD
+	select LIBPOSIX_TIME
+	select LIBPOSIX_POLL
+	select LIBPOSIX_PIPE
+	select LIBUKRANDOM
+	select LIBUKRANDOM_GETRANDOM
+	default n
+	help
+	  Build c-ares with the musl POSIX ABI and poll event backend.
+	  Select an Internet socket provider separately; IPv6 is optional.
+	  This profile requires a securely seeded Unikraft random source.
