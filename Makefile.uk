@@ -141,3 +141,6 @@ LIBCARES_SRCS-y += $(LIBCARES_SRC)/src/lib/util/ares_timeval.c
 LIBCARES_SRCS-y += $(LIBCARES_SRC)/src/lib/util/ares_math.c
 LIBCARES_SRCS-y += $(LIBCARES_SRC)/src/lib/util/ares_rand.c
 LIBCARES_SRCS-y += $(LIBCARES_SRC)/src/lib/util/ares_uri.c
+
+LIBCARES_SRCS-$(CONFIG_LIBCARES_TEST) += $(LIBCARES_BASE)/tests/test_cares.c
+LIBCARES_TEST_CARES_FLAGS-y += -std=gnu11

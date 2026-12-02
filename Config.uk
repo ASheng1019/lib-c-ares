@@ -22,3 +22,10 @@ menuconfig LIBCARES
 	  Build c-ares with the musl POSIX ABI and poll event backend.
 	  Select an Internet socket provider separately; IPv6 is optional.
 	  This profile requires a securely seeded Unikraft random source.
+
+config LIBCARES_TEST
+	bool "Enable c-ares unit tests"
+	depends on LIBCARES && LIBUKTEST
+	default LIBUKTEST_ALL
+	help
+	  Run independent resolver API tests with uktest.
